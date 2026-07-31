@@ -7,6 +7,13 @@ import groqService from './ai-chat.js'
 import chatHistoryService from './chat-history.js'
 import scheduledMessageService from './scheduled-messages.js'
 
+process.on('uncaughtException', (err) => {
+    console.error('❌ Excepción no capturada:', err)
+})
+process.on('unhandledRejection', (reason) => {
+    console.error('❌ Rechazo no manejado:', reason)
+})
+
 const PORT = process.env.PORT ?? 3008
 
 const dynamicFlow = addKeyword(EVENTS.WELCOME)
@@ -59,7 +66,14 @@ const main = async () => {
     console.log('📅 Estadísticas de mensajes programados:', scheduledStats)
 
     const adapterFlow = createFlow([dynamicFlow])
-    const adapterProvider = createProvider(Provider,{version: [2, 3000, 1025190524]})
+    const adapterProvider = createProvider(Provider, {
+        name: 'base-bailey-json',
+        browser: ['Ubuntu', 'Chrome', '120.0.0'],
+        usePairingCode: false,
+        groupsIgnore: true,
+        readStatus: false,
+        version: [2, 3000, 1043857760],
+    })
     const adapterDB = new Database()
 
     const { handleCtx, httpServer } = await createBot({

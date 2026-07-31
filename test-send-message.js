@@ -15,7 +15,7 @@ const mockBot = {
             throw new Error('Options debe ser un objeto')
         }
         
-        if (options.hasOwnProperty('media')) {
+        if (Object.prototype.hasOwnProperty.call(options, 'media')) {
             console.log('  🖼️ Media detectada:', options.media)
         }
         

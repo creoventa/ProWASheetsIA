@@ -50,7 +50,7 @@ class ChatHistoryService {
         try {
             const data = await fs.readFile(filePath, 'utf8')
             return JSON.parse(data)
-        } catch (error) {
+        } catch {
             return {
                 phoneNumber,
                 name: null,

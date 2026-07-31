@@ -1,0 +1,7 @@
+allowBuilds:
+  baileys: true
+  protobufjs: true
+  sharp: true
+
+overrides:
+  baileys: 7.0.0-rc14

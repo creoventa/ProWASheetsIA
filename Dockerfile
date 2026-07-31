@@ -1,5 +1,5 @@
 # Image size ~ 400MB
-FROM node:21-alpine3.18 as builder
+FROM node:22-alpine3.20 as builder
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ RUN apk add --no-cache --virtual .gyp \
     && pnpm install \
     && apk del .gyp
 
-FROM node:21-alpine3.18 as deploy
+FROM node:22-alpine3.20 as deploy
 
 WORKDIR /app
 

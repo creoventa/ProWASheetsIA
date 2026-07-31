@@ -1,6 +1,5 @@
 // Script para crear un mensaje de prueba para hoy
 import 'dotenv/config'
-import googleSheetService from './src/sheets.js'
 
 async function createTestMessage() {
     try {
